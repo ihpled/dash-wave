@@ -1,0 +1,19 @@
+{
+  "uuid": "dash-wave@mcast.gnomext.com",
+  "name": "Dash Wave",
+  "description": "Companion extension for Dash to Dock / Ubuntu Dock that adds smooth macOS-style hover magnification waves, GPU-accelerated neighbor push, high-resolution crisp icons, and click bounce.",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.dash-wave",
+  "gettext-domain": "dash-wave",
+  "version": 1,
+  "donations": {
+    "paypal": "MCastaldo"
+  }
+}

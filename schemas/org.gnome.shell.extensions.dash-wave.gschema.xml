@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="dash-wave">
+  <schema id="org.gnome.shell.extensions.dash-wave" path="/org/gnome/shell/extensions/dash-wave/">
+
+    <key name="enabled" type="b">
+      <default>true</default>
+      <summary>Enable Dash Wave magnification</summary>
+      <description>Master switch to enable or disable the macOS-style hover wave magnification on Dash to Dock.</description>
+    </key>
+
+    <key name="max-scale" type="d">
+      <default>1.65</default>
+      <range min="1.10" max="2.50"/>
+      <summary>Maximum magnification scale</summary>
+      <description>Peak scale factor applied to the icon directly under the pointer.</description>
+    </key>
+
+    <key name="wave-radius" type="d">
+      <default>2.5</default>
+      <range min="1.0" max="5.0"/>
+      <summary>Wave spread radius</summary>
+      <description>Radius of the magnification wave expressed in icon widths.</description>
+    </key>
+
+    <key name="curve-type" type="s">
+      <choices>
+        <choice value="cosine"/>
+        <choice value="gaussian"/>
+        <choice value="quadratic"/>
+      </choices>
+      <default>'cosine'</default>
+      <summary>Magnification falloff curve</summary>
+      <description>Mathematical curve used to compute icon scale from pointer distance: cosine (macOS classic), gaussian, or quadratic.</description>
+    </key>
+
+    <key name="spacing-factor" type="d">
+      <default>1.0</default>
+      <range min="0.50" max="1.40"/>
+      <summary>Neighbor push factor</summary>
+      <description>Multiplier controlling how strongly magnified icons push neighboring icons apart.</description>
+    </key>
+
+    <key name="lift-amount" type="i">
+      <default>4</default>
+      <range min="0" max="24"/>
+      <summary>Perpendicular lift</summary>
+      <description>Extra offset in pixels away from the screen edge at peak magnification.</description>
+    </key>
+
+    <key name="animation-speed" type="d">
+      <default>0.22</default>
+      <range min="0.06" max="0.50"/>
+      <summary>Animation responsiveness</summary>
+      <description>Interpolation responsiveness per 16ms frame (lower is silkier, higher is snappier).</description>
+    </key>
+
+    <key name="expand-background" type="b">
+      <default>true</default>
+      <summary>Expand dock background</summary>
+      <description>Smoothly expand the floating dock pill background to frame magnified icons.</description>
+    </key>
+
+    <key name="magnify-show-apps" type="b">
+      <default>true</default>
+      <summary>Magnify Show Apps button</summary>
+      <description>Include the Show Applications button in the magnification wave.</description>
+    </key>
+
+    <key name="crisp-icons" type="b">
+      <default>true</default>
+      <summary>High-resolution zoom icons</summary>
+      <description>Request icon textures at peak magnified resolution so zoomed icons stay sharp.</description>
+    </key>
+
+    <key name="click-bounce" type="b">
+      <default>true</default>
+      <summary>Click bounce feedback</summary>
+      <description>Play a subtle bounce animation when clicking a dock icon.</description>
+    </key>
+
+    <key name="bounce-duration" type="i">
+      <default>620</default>
+      <range min="200" max="1200"/>
+      <summary>Click bounce duration</summary>
+      <description>Duration of the icon bounce animation in milliseconds (higher values are slower and more macOS-like).</description>
+    </key>
+
+    <key name="enable-in-overview" type="b">
+      <default>true</default>
+      <summary>Enable in GNOME Overview</summary>
+      <description>Keep the hover magnification effect active while in the GNOME Overview.</description>
+    </key>
+
+  </schema>
+</schemalist>

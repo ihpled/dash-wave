@@ -1,0 +1,168 @@
+# Italian translations for Dash Wave GNOME Shell Extension.
+# Copyright (C) 2026 Mauro Castaldo
+# This file is distributed under the same license as the Dash Wave package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: dash-wave 1\n"
+"POT-Creation-Date: 2026-12-29 22:45+0100\n"
+"PO-Revision-Date: 2026-12-29 22:45+0100\n"
+"Last-Translator: Mauro Castaldo\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Wave"
+msgstr "Onda"
+
+msgid "Behavior"
+msgstr "Comportamento"
+
+msgid "Live Preview"
+msgstr "Anteprima interattiva"
+
+msgid "Move the pointer across the preview dock to test your wave settings in real time."
+msgstr "Muovi il puntatore sulla dock di anteprima per provare l'effetto onda in tempo reale."
+
+msgid "Companion Status"
+msgstr "Stato companion"
+
+msgid "Dash to Dock detected and enabled"
+msgstr "Dash to Dock rilevata e attiva"
+
+msgid "Ubuntu Dock detected and enabled"
+msgstr "Ubuntu Dock rilevata e attiva"
+
+msgid "Dash to Dock not detected"
+msgstr "Dash to Dock non rilevata"
+
+msgid "Dash Wave enhances Dash to Dock or Ubuntu Dock. Enable one of them for the wave effect to appear."
+msgstr "Dash Wave estende Dash to Dock o Ubuntu Dock. Abilitane una affinché l'effetto onda sia visibile."
+
+msgid "General"
+msgstr "Generale"
+
+msgid "Enable Dash Wave"
+msgstr "Abilita Dash Wave"
+
+msgid "Apply macOS-style hover magnification to Dash to Dock"
+msgstr "Applica l'ingrandimento ad onda in stile macOS a Dash to Dock"
+
+msgid "Wave Geometry"
+msgstr "Geometria dell'onda"
+
+msgid "Maximum Magnification"
+msgstr "Ingrandimento massimo"
+
+msgid "Peak icon scale under the pointer"
+msgstr "Fattore di scala massimo dell'icona sotto il puntatore"
+
+msgid "Wave Radius"
+msgstr "Ampiezza dell'onda"
+
+msgid "Number of neighboring icon widths affected by the wave"
+msgstr "Numero di icone adiacenti coinvolte nell'onda"
+
+msgid "Falloff Curve"
+msgstr "Curva di attenuazione"
+
+msgid "Shape of the magnification wave across nearby icons"
+msgstr "Profilo matematico dell'onda sulle icone vicine"
+
+msgid "Raised Cosine (macOS Classic)"
+msgstr "Coseno rialzato (macOS Classico)"
+
+msgid "Gaussian Bell"
+msgstr "Campana gaussiana"
+
+msgid "Smoothstep Focus"
+msgstr "Focus graduale (Smoothstep)"
+
+msgid "Neighbor Push"
+msgstr "Spinta laterale"
+
+msgid "How strongly magnified icons push adjacent icons apart"
+msgstr "Quanto intensamente le icone ingrandite spingono di lato le vicine"
+
+msgid "Icon Lift"
+msgstr "Sollevamento icone"
+
+msgid "Extra pixels of movement away from the screen edge at peak zoom"
+msgstr "Pixel aggiuntivi di sollevamento dal bordo dello schermo al picco di zoom"
+
+msgid "Motion & Quality"
+msgstr "Movimento e qualità"
+
+msgid "Responsiveness"
+msgstr "Reattività"
+
+msgid "Lower values feel silkier; higher values track the pointer faster"
+msgstr "Valori bassi risultano più fluidi; valori alti seguono il puntatore più rapidamente"
+
+msgid "Expand Dock Background"
+msgstr "Espandi lo sfondo della dock"
+
+msgid "Stretch the floating dock pill smoothly as icons push outward"
+msgstr "Allarga gradualmente lo sfondo della dock mentre le icone si spostano lateralmente"
+
+msgid "High-Resolution Zoom Icons"
+msgstr "Icone nitide ad alta risoluzione"
+
+msgid "Render icon textures at zoomed resolution so magnified icons stay crisp"
+msgstr "Carica le texture alla risoluzione massima dello zoom per evitare sfocature"
+
+msgid "Launch Bounce"
+msgstr "Rimbalzo all'avvio"
+
+msgid "Bounce closed app icons while launching, just like macOS"
+msgstr "Fa rimbalzare le icone delle app chiuse durante l'avvio, come su macOS"
+
+msgid "Bounce Duration"
+msgstr "Durata del rimbalzo"
+
+msgid "Length of each bounce hop (higher values are slower)"
+msgstr "Durata di ciascun rimbalzo (valori più alti sono più lenti)"
+
+msgid "Integration"
+msgstr "Integrazione"
+
+msgid "Magnify Show Apps Button"
+msgstr "Ingrandisci il pulsante Mostra applicazioni"
+
+msgid "Include the Show Apps icon in the magnification wave"
+msgstr "Include il pulsante Mostra applicazioni nell'onda di ingrandimento"
+
+msgid "Active in GNOME Overview"
+msgstr "Attivo nella Panoramica GNOME"
+
+msgid "Keep hover magnification active when the Overview is open"
+msgstr "Mantiene attivo l'effetto onda anche nella Panoramica di GNOME"
+
+msgid "Presets & Maintenance"
+msgstr "Preset e manutenzione"
+
+msgid "Quick Presets"
+msgstr "Preset rapidi"
+
+msgid "Apply a curated magnification profile"
+msgstr "Applica un profilo di ingrandimento predefinito"
+
+msgid "Subtle"
+msgstr "Sottile"
+
+msgid "macOS Classic"
+msgstr "macOS Classico"
+
+msgid "Dramatic"
+msgstr "Marcato"
+
+msgid "Reset to Defaults"
+msgstr "Ripristina predefiniti"
+
+msgid "Restore all Dash Wave settings to their default values"
+msgstr "Ripristina tutte le impostazioni di Dash Wave ai valori predefiniti"
+
+msgid "Reset"
+msgstr "Ripristina"
