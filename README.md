@@ -37,6 +37,19 @@ Open preferences with:
 gnome-extensions prefs dash-wave@mcast.gnomext.com
 ```
 
+## Packaging for extensions.gnome.org
+
+```sh
+gnome-extensions pack \
+  --schema=schemas/org.gnome.shell.extensions.dash-wave.gschema.xml \
+  --extra-source=lib \
+  --extra-source=LICENSE \
+  --podir=po \
+  --force
+```
+
+This creates `dash-wave@mcast.gnomext.com.shell-extension.zip` ready for upload to [extensions.gnome.org](https://extensions.gnome.org/).
+
 ## Testing
 
 Run the wave math unit test suite:
@@ -44,3 +57,7 @@ Run the wave math unit test suite:
 ```sh
 gjs -m tests/testWaveMath.js
 ```
+
+## License
+
+[GPL-3.0-or-later](LICENSE)

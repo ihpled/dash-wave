@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Dash Wave — Companion GNOME Shell extension for Dash to Dock / Ubuntu Dock.
 // Adds macOS-style hover wave magnification, neighbor push, crisp high-res zoom, and click bounce.
 

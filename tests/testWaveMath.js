@@ -1,4 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 // Unit tests for lib/waveMath.js — run with: gjs -m tests/testWaveMath.js
+
+import System from 'system';
 
 import {
     CURVE_TYPES,
@@ -191,4 +194,4 @@ assert(Object.keys(WAVE_PRESETS).length === 3, 'three curated presets defined');
 
 console.log(`WaveMath tests: ${passed} passed, ${failed} failed`);
 if (failed > 0)
-    imports.system.exit(1);
+    System.exit(1);

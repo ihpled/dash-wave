@@ -1,4 +1,5 @@
 schemas/gschemas.compiled
 locale/
 *.zip
+*~
 .DS_Store

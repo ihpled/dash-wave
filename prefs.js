@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// GTK4 / Libadwaita Preferences for Dash Wave.
+
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -67,12 +70,16 @@ function roundedRect(cr, x, y, w, h, r) {
  */
 function detectCompanionDock() {
     try {
-        const shellSettings = new Gio.Settings({schema_id: 'org.gnome.shell'});
-        const enabled = shellSettings.get_strv('enabled-extensions');
-        if (enabled.includes('dash-to-dock@micxgx.gmail.com'))
-            return {found: true, label: _('Dash to Dock detected and enabled')};
-        if (enabled.includes('ubuntu-dock@ubuntu.com'))
-            return {found: true, label: _('Ubuntu Dock detected and enabled')};
+        const schemaSource = Gio.SettingsSchemaSource.get_default();
+        const schema = schemaSource?.lookup('org.gnome.shell', true);
+        if (schema) {
+            const shellSettings = new Gio.Settings({settings_schema: schema});
+            const enabled = shellSettings.get_strv('enabled-extensions');
+            if (enabled.includes('dash-to-dock@micxgx.gmail.com'))
+                return {found: true, label: _('Dash to Dock detected and enabled')};
+            if (enabled.includes('ubuntu-dock@ubuntu.com'))
+                return {found: true, label: _('Ubuntu Dock detected and enabled')};
+        }
     } catch (_e) {
         // Fallback when org.gnome.shell schema isn't readable.
     }
@@ -121,6 +128,57 @@ function createLivePreview(settings) {
         bounceDuration: settings.get_int('bounce-duration'),
     });
 
+    let cfg = readConfig();
+    let tickId = 0;
+
+    const ensureTickRunning = () => {
+        if (tickId)
+            return;
+        state.lastTimeMs = GLib.get_monotonic_time() / 1000;
+        tickId = area.add_tick_callback(() => {
+            const nowMs = GLib.get_monotonic_time() / 1000;
+            const dtMs = state.lastTimeMs > 0 ? nowMs - state.lastTimeMs : 16.6667;
+            state.lastTimeMs = nowMs;
+
+            const target = cfg.enabled && state.hovering ? 1 : 0;
+            const speed = cfg.animationSpeed;
+            const pointerSpeed = Math.min(0.85, speed * 2.1);
+
+            const prevI = state.currentIntensity;
+            const prevP = state.currentPointer;
+
+            state.currentIntensity = smoothStep(state.currentIntensity, target, speed, dtMs);
+            state.currentPointer = smoothStep(state.currentPointer, state.targetPointer, pointerSpeed, dtMs);
+
+            if (target === 0 && state.currentIntensity < 0.001) {
+                state.currentIntensity = 0;
+                state.hasPointer = false;
+            }
+
+            const bounceDurationMs = cfg.bounceDuration || DEFAULT_BOUNCE_DURATION_MS;
+            for (const [idx, startMs] of state.bounces) {
+                if (nowMs - startMs >= bounceDurationMs)
+                    state.bounces.delete(idx);
+            }
+
+            if (
+                Math.abs(state.currentIntensity - prevI) > 1e-4 ||
+                Math.abs(state.currentPointer - prevP) > 0.05 ||
+                state.bounces.size > 0
+            ) {
+                area.queue_draw();
+            }
+
+            if (target === 0 && state.currentIntensity === 0 && state.bounces.size === 0) {
+                tickId = 0;
+                area.queue_draw();
+                return GLib.SOURCE_REMOVE;
+            }
+
+            return GLib.SOURCE_CONTINUE;
+        });
+    };
+
     const motion = new Gtk.EventControllerMotion();
     motion.connect('enter', (_ctrl, x) => {
         state.hovering = true;
@@ -130,22 +188,25 @@ function createLivePreview(settings) {
         }
         state.targetPointer = x;
         state.targetIntensity = 1;
+        ensureTickRunning();
         area.queue_draw();
     });
     motion.connect('motion', (_ctrl, x) => {
         state.hovering = true;
         state.targetPointer = x;
         state.targetIntensity = 1;
+        ensureTickRunning();
     });
     motion.connect('leave', () => {
         state.hovering = false;
         state.targetIntensity = 0;
+        if (state.currentIntensity > 0 || state.bounces.size > 0)
+            ensureTickRunning();
     });
     area.add_controller(motion);
 
     const click = new Gtk.GestureClick();
     click.connect('pressed', (_gesture, _nPress, x) => {
-        const cfg = readConfig();
         if (!cfg.enabled || !cfg.clickBounce || state.lastRestCenters.length === 0)
             return;
         let closestIdx = -1;
@@ -162,54 +223,27 @@ function createLivePreview(settings) {
         }
         if (closestIdx >= 0) {
             state.bounces.set(closestIdx, GLib.get_monotonic_time() / 1000);
+            ensureTickRunning();
             area.queue_draw();
         }
     });
     area.add_controller(click);
 
-    area.add_tick_callback(() => {
-        const nowMs = GLib.get_monotonic_time() / 1000;
-        const dtMs = state.lastTimeMs > 0 ? nowMs - state.lastTimeMs : 16.6667;
-        state.lastTimeMs = nowMs;
-
-        const cfg = readConfig();
-        const target = cfg.enabled && state.hovering ? 1 : 0;
-        const speed = cfg.animationSpeed;
-        const pointerSpeed = Math.min(0.85, speed * 2.1);
-
-        const prevI = state.currentIntensity;
-        const prevP = state.currentPointer;
-
-        state.currentIntensity = smoothStep(state.currentIntensity, target, speed, dtMs);
-        state.currentPointer = smoothStep(state.currentPointer, state.targetPointer, pointerSpeed, dtMs);
-
-        if (target === 0 && state.currentIntensity < 0.001) {
-            state.currentIntensity = 0;
-            state.hasPointer = false;
+    const changedId = settings.connect('changed', () => {
+        cfg = readConfig();
+        if (state.hovering || state.currentIntensity > 0 || state.bounces.size > 0)
+            ensureTickRunning();
+        area.queue_draw();
+    });
+    area.connect('destroy', () => {
+        settings.disconnect(changedId);
+        if (tickId) {
+            area.remove_tick_callback(tickId);
+            tickId = 0;
         }
-
-        const bounceDurationMs = cfg.bounceDuration || DEFAULT_BOUNCE_DURATION_MS;
-        for (const [idx, startMs] of state.bounces) {
-            if (nowMs - startMs >= bounceDurationMs)
-                state.bounces.delete(idx);
-        }
-
-        if (
-            Math.abs(state.currentIntensity - prevI) > 1e-4 ||
-            Math.abs(state.currentPointer - prevP) > 0.05 ||
-            state.bounces.size > 0
-        ) {
-            area.queue_draw();
-        }
-
-        return GLib.SOURCE_CONTINUE;
     });
 
-    const changedId = settings.connect('changed', () => area.queue_draw());
-    area.connect('destroy', () => settings.disconnect(changedId));
-
     area.set_draw_func((_area, cr, width, height) => {
-        const cfg = readConfig();
         const nowMs = GLib.get_monotonic_time() / 1000;
 
         // Subtle wallpaper-like backdrop inside preview card
