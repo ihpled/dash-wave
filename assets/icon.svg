@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <!-- Outer tile background gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#25355a"/>
+      <stop offset="52%" stop-color="#151f36"/>
+      <stop offset="100%" stop-color="#0d1323"/>
+    </linearGradient>
+
+    <!-- Soft ambient aurora glow behind the wave peak -->
+    <radialGradient id="peakGlow" cx="50%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#62a0ea" stop-opacity="0.50"/>
+      <stop offset="50%" stop-color="#3584e4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1c71d8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Secondary subtle magenta side glow -->
+    <radialGradient id="sideGlow" cx="72%" cy="58%" r="36%">
+      <stop offset="0%" stop-color="#9141ac" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#9141ac" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Top inner bevel highlight -->
+    <linearGradient id="tileRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Glowing wave ribbon gradient -->
+    <linearGradient id="waveLineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#57e389" stop-opacity="0.0"/>
+      <stop offset="14%" stop-color="#57e389" stop-opacity="0.78"/>
+      <stop offset="35%" stop-color="#62a0ea" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#99c1f1" stop-opacity="1.0"/>
+      <stop offset="65%" stop-color="#dc8add" stop-opacity="0.96"/>
+      <stop offset="86%" stop-color="#f66151" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#f66151" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Soft area fill under wave ribbon -->
+    <linearGradient id="waveAreaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#62a0ea" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#62a0ea" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Dock glass pill fill & stroke -->
+    <linearGradient id="dockFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.21"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="dockStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.11"/>
+    </linearGradient>
+
+    <!-- Adwaita-palette app icon gradients -->
+    <linearGradient id="appGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#57e389"/>
+      <stop offset="100%" stop-color="#26a269"/>
+    </linearGradient>
+    <linearGradient id="appOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffa348"/>
+      <stop offset="100%" stop-color="#e66100"/>
+    </linearGradient>
+    <linearGradient id="appBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78b7ff"/>
+      <stop offset="48%" stop-color="#3584e4"/>
+      <stop offset="100%" stop-color="#1a5fb4"/>
+    </linearGradient>
+    <linearGradient id="appPurple" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dc8add"/>
+      <stop offset="100%" stop-color="#813d9c"/>
+    </linearGradient>
+    <linearGradient id="appRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f66151"/>
+      <stop offset="100%" stop-color="#c01c28"/>
+    </linearGradient>
+
+    <!-- Glossy top highlight for app tiles -->
+    <linearGradient id="iconGloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Shadows -->
+    <filter id="outerShadow" x="-10%" y="-10%" width="120%" height="122%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#040711" flood-opacity="0.44"/>
+    </filter>
+    <filter id="iconShadow" x="-25%" y="-20%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#050914" flood-opacity="0.46"/>
+    </filter>
+    <filter id="heroShadow" x="-30%" y="-25%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#040a1a" flood-opacity="0.62"/>
+    </filter>
+    <filter id="waveGlow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Clip to outer rounded square -->
+    <clipPath id="tileClip">
+      <rect x="36" y="32" width="440" height="440" rx="106" ry="106"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer GNOME Squircle Tile -->
+  <g filter="url(#outerShadow)">
+    <rect x="36" y="32" width="440" height="440" rx="106" ry="106" fill="url(#bgGrad)"/>
+  </g>
+
+  <!-- Clipped Interior -->
+  <g clip-path="url(#tileClip)">
+    <!-- Ambient atmospheric glows -->
+    <rect x="36" y="32" width="440" height="440" fill="url(#peakGlow)"/>
+    <rect x="36" y="32" width="440" height="440" fill="url(#sideGlow)"/>
+
+    <!-- Raised-cosine mathematical wave curve & fill in background -->
+    <path d="M 36,278 C 124,278 184,106 256,106 C 328,106 388,278 476,278 L 476,374 L 36,374 Z"
+          fill="url(#waveAreaGrad)"/>
+    <path d="M 36,278 C 124,278 184,106 256,106 C 328,106 388,278 476,278"
+          fill="none" stroke="url(#waveLineGrad)" stroke-width="6.5" stroke-linecap="round"
+          filter="url(#waveGlow)" opacity="0.92"/>
+
+    <!-- Subtle secondary echo wave -->
+    <path d="M 36,298 C 130,298 188,150 256,150 C 324,150 382,298 476,298"
+          fill="none" stroke="url(#waveLineGrad)" stroke-width="2.5" stroke-linecap="round"
+          opacity="0.34"/>
+
+    <!-- Floating Frosted Glass Dock Pill -->
+    <g>
+      <rect x="48" y="286" width="416" height="100" rx="34" ry="34"
+            fill="#090e1c" fill-opacity="0.46"/>
+      <rect x="48" y="286" width="416" height="100" rx="34" ry="34"
+            fill="url(#dockFill)" stroke="url(#dockStroke)" stroke-width="2"/>
+    </g>
+
+    <!-- 5 App Icons arranged along an exact Raised-Cosine Magnification Wave with crisp neighbor-push gaps -->
+    <!-- Sizes: 48, 66, 108, 66, 48 | Gaps: 10px, 12px, 12px, 10px -->
+
+    <!-- Icon 1 (Leftmost, Emerald Green): size=48, x=66..114, cx=90, y=309..357 -->
+    <g filter="url(#iconShadow)">
+      <rect x="66" y="309" width="48" height="48" rx="13.5" ry="13.5" fill="url(#appGreen)"/>
+      <rect x="68" y="311" width="44" height="21" rx="11.5" ry="11.5" fill="url(#iconGloss)"/>
+      <rect x="66.75" y="309.75" width="46.5" height="46.5" rx="12.75" ry="12.75"
+            fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5"/>
+    </g>
+
+    <!-- Icon 5 (Rightmost, Coral Red): size=48, x=398..446, cx=422, y=309..357 -->
+    <g filter="url(#iconShadow)">
+      <rect x="398" y="309" width="48" height="48" rx="13.5" ry="13.5" fill="url(#appRed)"/>
+      <rect x="400" y="311" width="44" height="21" rx="11.5" ry="11.5" fill="url(#iconGloss)"/>
+      <rect x="398.75" y="309.75" width="46.5" height="46.5" rx="12.75" ry="12.75"
+            fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.5"/>
+    </g>
+
+    <!-- Icon 2 (Mid-left, Adwaita Orange): size=66, x=124..190, cx=157, y=279..345 -->
+    <g filter="url(#iconShadow)">
+      <rect x="124" y="279" width="66" height="66" rx="18" ry="18" fill="url(#appOrange)"/>
+      <rect x="126.5" y="281.5" width="61" height="29" rx="15.5" ry="15.5" fill="url(#iconGloss)"/>
+      <rect x="125" y="280" width="64" height="64" rx="17" ry="17"
+            fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="2"/>
+    </g>
+
+    <!-- Icon 4 (Mid-right, Adwaita Purple): size=66, x=322..388, cx=355, y=279..345 -->
+    <g filter="url(#iconShadow)">
+      <rect x="322" y="279" width="66" height="66" rx="18" ry="18" fill="url(#appPurple)"/>
+      <rect x="324.5" y="281.5" width="61" height="29" rx="15.5" ry="15.5" fill="url(#iconGloss)"/>
+      <rect x="323" y="280" width="64" height="64" rx="17" ry="17"
+            fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="2"/>
+    </g>
+
+    <!-- Icon 3 (Center Peak Hero, Adwaita Blue): size=108, x=202..310, cx=256, y=219..327 -->
+    <g filter="url(#heroShadow)">
+      <rect x="202" y="219" width="108" height="108" rx="28" ry="28" fill="url(#appBlue)"/>
+      <rect x="205.5" y="222.5" width="101" height="48" rx="24.5" ry="24.5" fill="url(#iconGloss)"/>
+      <rect x="203.25" y="220.25" width="105.5" height="105.5" rx="26.75" ry="26.75"
+            fill="none" stroke="#ffffff" stroke-opacity="0.38" stroke-width="2.5"/>
+
+      <!-- Crisp white stylized wave emblem inside the hero center tile -->
+      <path d="M 224,280 C 235,280 243,250 256,250 C 269,250 277,280 288,280"
+            fill="none" stroke="#ffffff" stroke-width="9.5" stroke-linecap="round" opacity="0.96"/>
+      <circle cx="256" cy="292" r="5.5" fill="#ffffff" opacity="0.92"/>
+    </g>
+
+    <!-- Running indicator dots along bottom of dock pill -->
+    <circle cx="157" cy="371" r="4.5" fill="#ffffff" opacity="0.74"/>
+    <rect x="242" y="367.5" width="28" height="7" rx="3.5" fill="#99c1f1" opacity="0.95"/>
+    <circle cx="355" cy="371" r="4.5" fill="#ffffff" opacity="0.74"/>
+  </g>
+
+  <!-- Crisp outer bevel rim -->
+  <rect x="37.5" y="33.5" width="437" height="437" rx="104.5" ry="104.5"
+        fill="none" stroke="url(#tileRim)" stroke-width="3"/>
+</svg>
