@@ -2,6 +2,8 @@
 
 Companion GNOME Shell extension for **Dash to Dock** and **Ubuntu Dock** that adds smooth, GPU-accelerated macOS-style hover wave magnification — without modifying or forking Dash to Dock.
 
+![Dash Wave magnification preview](assets/screenshot.jpg)
+
 ## Features
 
 - **Zero-fork companion architecture**: Automatically discovers Dash to Dock (`dash-to-dock@micxgx.gmail.com`) or Ubuntu Dock (`ubuntu-dock@ubuntu.com`), handles runtime enable/disable, multi-monitor setups, and dock rebuilds.
