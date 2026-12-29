@@ -76,7 +76,10 @@ export default class DashWaveExtension extends Extension {
         // Attach controllers for newly discovered docks
         for (const dock of docks) {
             if (!this._controllers.has(dock)) {
-                const controller = new DockWaveController(dock, dockManager, this._config);
+                const controller = new DockWaveController(dock, dockManager, this._config, {
+                    onOpenPreferences: () => this.openPreferences(),
+                    gettext: str => this.gettext(str),
+                });
                 this._controllers.set(dock, controller);
             }
         }

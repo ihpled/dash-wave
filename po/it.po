@@ -166,3 +166,6 @@ msgstr "Ripristina tutte le impostazioni di Dash Wave ai valori predefiniti"
 
 msgid "Reset"
 msgstr "Ripristina"
+
+msgid "Dash Wave Settings"
+msgstr "Impostazioni Dash Wave"
